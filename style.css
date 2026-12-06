@@ -78,3 +78,17 @@ button:hover { background: #ad554e; }
 footer { text-align: center; margin-top: 30px; font-size: 13px; letter-spacing: .15em; color: var(--rose-soft); }
 .thanks .back { text-align: center; margin-top: 24px; }
 .thanks .back a { color: var(--rose); text-decoration: none; }
+
+html { scroll-behavior: smooth; }
+.rsvp { scroll-margin-top: 20px; }
+.jump {
+  position: fixed; left: 50%; bottom: max(22px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+  background: var(--rose); color: #fff; text-decoration: none;
+  padding: 15px 38px; border-radius: 999px; font-size: 17px; letter-spacing: .22em;
+  box-shadow: 0 10px 26px rgba(150,70,60,.35); z-index: 10;
+  transition: opacity .25s, transform .25s;
+}
+.jump span { display: inline-block; margin-left: 6px; animation: bob 1.4s ease-in-out infinite; }
+.jump.hide { opacity: 0; pointer-events: none; transform: translate(-50%, 20px); }
+@keyframes bob { 50% { transform: translateY(4px); } }
+footer { padding-bottom: 70px; }

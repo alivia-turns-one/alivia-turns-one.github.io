@@ -35,7 +35,7 @@
         <a class="map" href="https://maps.google.com/?q=1653+Bath+Avenue+Brooklyn+NY+11214" target="_blank" rel="noopener">Open in Maps →</a></div>
     </section>
 
-    <form class="rsvp" name="rsvp" method="POST">
+    <form class="rsvp" id="rsvp" name="rsvp" method="POST">
       <h2>RSVP</h2>
       <input type="hidden" name="_subject" value="New RSVP for Alivia's birthday 🎀">
       <p class="hp"><label>Leave empty <input name="company"></label></p>
@@ -60,11 +60,17 @@
     <footer>♥ We can't wait to celebrate with you ♥</footer>
   </main>
 
+  <a href="#rsvp" class="jump" id="jump">RSVP <span>↓</span></a>
+
 <script>
   // Paste the Formspree form URL here, e.g. "https://formspree.io/f/abcdwxyz"
   const FORM_ENDPOINT = "https://formspree.io/f/mzegbwze";
 
   const form = document.querySelector('form.rsvp');
+
+  // Floating RSVP button: hide it once the form is on screen
+  const jump = document.getElementById('jump');
+  new IntersectionObserver(([e]) => jump.classList.toggle('hide', e.isIntersecting), { threshold: 0.15 }).observe(form);
   const btn = form.querySelector('button');
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
