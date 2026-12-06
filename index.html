@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Alivia turns ONE · RSVP</title>
+<meta property="og:title" content="Alivia turns ONE 🎀">
+<meta property="og:description" content="Join us at The Kova NYC · 3 – 6 PM · Please RSVP">
+<meta property="og:image" content="https://alivia-turns-one.github.io/invite.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="blob b1"></div><div class="blob b2"></div>
+
+  <main>
+    <header>
+      <p class="kicker">PLEASE JOIN US TO CELEBRATE</p>
+      <h1>Alivia</h1>
+      <p class="sub">turns <b>ONE</b></p>
+    </header>
+
+    <div class="photos">
+      <div class="arch"><img src="alivia1.jpg" alt="Alivia"></div>
+      <figure class="polaroid">
+        <span class="tape"></span>
+        <img src="k2.jpg" alt="The Kova NYC storefront">
+        <figcaption>at The Kova NYC</figcaption>
+      </figure>
+    </div>
+
+    <section class="details">
+      <div><span class="label">WHEN</span><span class="val">[DATE]<br>3 – 6 PM</span></div>
+      <div><span class="label">WHERE</span><span class="val">The Kova NYC<br>1653 Bath Avenue<br>Brooklyn, NY 11214</span>
+        <a class="map" href="https://maps.google.com/?q=1653+Bath+Avenue+Brooklyn+NY+11214" target="_blank" rel="noopener">Open in Maps →</a></div>
+    </section>
+
+    <form class="rsvp" name="rsvp" method="POST">
+      <h2>RSVP</h2>
+      <p class="hp"><label>Leave empty <input name="company"></label></p>
+
+      <label class="field">Your name
+        <input name="name" required autocomplete="name" placeholder="e.g. The Chen family">
+      </label>
+
+      <fieldset class="field">
+        <legend>Will you be there?</legend>
+        <div class="choice">
+          <label><input type="radio" name="attending" value="Yes" required checked> <span>Yes, can't wait! 🎉</span></label>
+          <label><input type="radio" name="attending" value="No"> <span>Sorry, can't make it</span></label>
+        </div>
+      </fieldset>
+
+      <div class="row" id="counts">
+        <label class="field">Adults
+          <input type="number" name="adults" min="0" max="20" value="1" inputmode="numeric">
+        </label>
+        <label class="field">Kids
+          <input type="number" name="kids" min="0" max="20" value="0" inputmode="numeric">
+        </label>
+      </div>
+
+      <label class="field">Note for us <small>(allergies, wishes for Alivia…)</small>
+        <textarea name="note" rows="3"></textarea>
+      </label>
+
+      <button type="submit">Send RSVP</button>
+    </form>
+
+    <footer>♥ We can't wait to celebrate with you ♥</footer>
+  </main>
+
+<script>
+  // Paste the Formspree form URL here, e.g. "https://formspree.io/f/abcdwxyz"
+  const FORM_ENDPOINT = "";
+
+  const form = document.querySelector('form.rsvp');
+  const btn = form.querySelector('button');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (form.company.value) return; // bot
+    if (!FORM_ENDPOINT) {
+      alert("RSVP isn't open just yet. Please check back soon!");
+      return;
+    }
+    btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }
+      });
+      if (!res.ok) throw new Error(res.status);
+      location.href = 'thanks.html';
+    } catch (err) {
+      alert('Sorry, that did not go through. Please try again.');
+      btn.disabled = false; btn.textContent = 'Send RSVP';
+    }
+  });
+
+  // Hide the headcount when someone can't come
+  const counts = document.getElementById('counts');
+  document.querySelectorAll('input[name=attending]').forEach(r =>
+    r.addEventListener('change', () => {
+      const no = document.querySelector('input[name=attending]:checked').value === 'No';
+      counts.style.display = no ? 'none' : '';
+      counts.querySelectorAll('input').forEach(i => { if (no) i.value = 0; });
+    }));
+</script>
+</body>
+</html>
