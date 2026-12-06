@@ -37,6 +37,7 @@
 
     <form class="rsvp" name="rsvp" method="POST">
       <h2>RSVP</h2>
+      <input type="hidden" name="_subject" value="New RSVP for Alivia's birthday 🎀">
       <p class="hp"><label>Leave empty <input name="company"></label></p>
 
       <label class="field">Your name
@@ -72,7 +73,7 @@
 
 <script>
   // Paste the Formspree form URL here, e.g. "https://formspree.io/f/abcdwxyz"
-  const FORM_ENDPOINT = "";
+  const FORM_ENDPOINT = "https://formspree.io/f/mzegbwze";
 
   const form = document.querySelector('form.rsvp');
   const btn = form.querySelector('button');
