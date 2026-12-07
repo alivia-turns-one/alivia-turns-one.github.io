@@ -8,7 +8,7 @@
 <meta property="og:title" content="Alivia turns ONE 🎀">
 <meta property="og:description" content="Sunday, January 10, 2027 · 3 – 6 PM · The Kova · Please RSVP">
 <meta property="og:image" content="https://alivia-turns-one.github.io/invite.jpg">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <div class="blob b1"></div><div class="blob b2"></div>
@@ -54,6 +54,15 @@
 
 
 
+      <div class="row" id="counts">
+        <label class="field">Adults
+          <input type="number" name="adults" min="0" max="20" value="1" inputmode="numeric">
+        </label>
+        <label class="field">Kids
+          <input type="number" name="kids" min="0" max="20" value="0" inputmode="numeric">
+        </label>
+      </div>
+
       <button type="submit">Send RSVP</button>
     </form>
 
@@ -92,6 +101,14 @@
     }
   });
 
+  // Hide the headcount when someone can't come
+  const counts = document.getElementById('counts');
+  document.querySelectorAll('input[name=attending]').forEach(r =>
+    r.addEventListener('change', () => {
+      const no = document.querySelector('input[name=attending]:checked').value === 'No';
+      counts.style.display = no ? 'none' : '';
+      counts.querySelectorAll('input').forEach(i => { i.value = no ? 0 : (i.name === 'adults' ? 1 : 0); });
+    }));
 </script>
 </body>
 </html>
